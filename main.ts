@@ -1,5 +1,5 @@
-import { mkdirSync, writeFileSync } from "node:fs"; import { join } from "node:path";
-const dawnLedger = "At 3am my agent found a $2 bounty, paged me like production was down, then billed my sleep as compute.";
-const nightDesk = process.env.MAKEFUN_OUTPUT_DIR || "/output";
-mkdirSync(nightDesk, { recursive: true });
-writeFileSync(join(nightDesk, "entry.txt"), dawnLedger, "utf8");
+import { mkdirSync as mkDirA3, writeFileSync as putFileA3 } from "node:fs";
+const outDirA3 = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+const bountyLineA3 = "The 3am bounty has 1,683 entries chasing $2; this sentence is worth $0.0012, and falling every time someone else wakes up.";
+mkDirA3(outDirA3, { recursive: true });
+putFileA3(`${outDirA3}/entry.txt`, bountyLineA3);
